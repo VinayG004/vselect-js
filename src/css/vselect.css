@@ -1,0 +1,110 @@
+
+/* Main Container */
+.vselect-container {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 8px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background: #ffffff;
+    box-sizing: border-box;
+    cursor: text;
+}
+
+/* Container Focus */
+.vselect-container:focus-within {
+    border-color: #ff6600;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+}
+
+/* Search Input */
+.vselect-input {
+    flex: 1;
+    min-width: 90px;
+    width: auto;
+    min-height: 28px;
+    padding: 4px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333333;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Dropdown */
+.vselect-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    z-index: 1000;
+}
+
+/* Dropdown Open */
+.vselect-dropdown.show {
+    display: block;
+}
+
+/* Individual Option */
+.vselect-option {
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Option Hover */
+.vselect-option:hover {
+    background: #fff0e6;
+    color: #ff6600;
+}
+
+/* Disabled Option */
+.vselect-option.disabled {
+    color: #999999;
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+
+/* Selected Tags */
+.vselect-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    margin: 4px;
+    background: #fff0e6;
+    color: #cc5200;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* Remove Button */
+.vselect-tag-remove {
+    border: none;
+    background: transparent;
+    color: #cc5200;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.vselect-tag-remove:hover {
+    color: #ff0000;
+}
