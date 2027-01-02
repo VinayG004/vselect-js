@@ -1,18 +1,34 @@
-<link rel="stylesheet" href="../src/css/vselect.css">
-<select class="vselect" id="industries" name="industries[]" multiple
-    data-placeholder="Search industries">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VSelect Demo</title>
 
-    <option value="events">Events</option>
-    <option value="media">Media</option>
-    <option value="photography">Photography</option>
-    <option value="corporate">Corporate</option>
-    <option value="ecommerce">E-commerce</option>
-    <option value="other">Other</option>
+    <link rel="stylesheet" href="../src/css/vselect.css">
+</head>
+<body>
 
-</select>
+    <select
+        class="vselect"
+        id="industries"
+        name="industries[]"
+        multiple
+        data-placeholder="Search industries">
 
-<script src="../src/js/vselect.js"></script>
+        <option value="events">Events</option>
+        <option value="media">Media</option>
+        <option value="photography">Photography</option>
+        <option value="corporate">Corporate</option>
+        <option value="ecommerce">E-commerce</option>
+        <option value="other">Other</option>
 
-<script>
-    VSelect.init();
-</script>
+    </select>
+
+    <script src="../src/js/vselect.js"></script>
+
+    <script>
+        VSelect.init();
+    </script>
+
+</body>
+</html>

@@ -108,3 +108,15 @@
 .vselect-tag-remove:hover {
     color: #ff0000;
 }
+
+/* Selected Option */
+.vselect-option.selected {
+    background: #fff0e6;
+    color: #cc5200;
+    font-weight: 600;
+}
+
+/* Selected Option Hover */
+.vselect-option.selected:hover {
+    background: #ffe0cc;
+}

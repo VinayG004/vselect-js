@@ -1,13 +1,15 @@
-class vselect{
-    constructor(selectElement){
-        this.selectElement = selectElement;
+class VSelect {
+    constructor(selectElement) {
+        this.select = selectElement;
+
         this.options = Array.from(selectElement.options);
+
         this.selectedValues = new Set(
             this.options
-            .filter(option => option.selected)
-            .map(option => option.value)
+                .filter(option => option.selected)
+                .map(option => option.value)
         );
-        
+
         this.createUI();
         this.bindEvents();
         this.renderTags();
@@ -114,6 +116,13 @@ renderTags() {
     this.container.querySelectorAll(".vselect-tag")
         .forEach(tag => tag.remove());
 
+    this.dropdown.querySelectorAll(".vselect-option")
+    .forEach(item => {
+        item.classList.toggle(
+            "selected",
+            this.selectedValues.has(item.dataset.value)
+        );
+    });    
     // Render selected values
     this.selectedValues.forEach(value => {
         const option = this.options.find(
