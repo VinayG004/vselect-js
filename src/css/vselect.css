@@ -120,3 +120,9 @@
 .vselect-option.selected:hover {
     background: #ffe0cc;
 }
+
+.vselect-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

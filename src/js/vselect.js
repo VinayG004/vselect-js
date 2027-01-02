@@ -14,22 +14,61 @@ class VSelect {
         this.bindEvents();
         this.renderTags();
     }
+        selectAll() {
+        this.options.forEach(option => {
+            if (!option.disabled) {
+                this.selectedValues.add(option.value);
+            }
+        });
 
-    createUI(){
-        // Create the container for the custom select
+        this.syncOriginalSelect();
+        this.renderTags();
+    }
+
+        clearAll() {
+        this.selectedValues.clear();
+
+        this.syncOriginalSelect();
+        this.renderTags();
+    }
+
+        createUI() {
+
         this.container = document.createElement('div');
         this.container.classList.add('vselect-container');
 
-        this.input  = document.createElement('input');
+        this.input = document.createElement('input');
         this.input.type = 'text';
         this.input.className = 'vselect-input';
-        this.input.placeholder = 
+        this.input.placeholder =
             this.select.dataset.placeholder || "Select options";
-        
+
+        // First create dropdown
         this.dropdown = document.createElement("div");
         this.dropdown.className = "vselect-dropdown";
 
+        // Create action buttons
+        this.actions = document.createElement("div");
+        this.actions.className = "vselect-actions";
+
+        this.selectAllBtn = document.createElement("button");
+        this.selectAllBtn.type = "button";
+        this.selectAllBtn.textContent = "Select All";
+
+        this.clearAllBtn = document.createElement("button");
+        this.clearAllBtn.type = "button";
+        this.clearAllBtn.textContent = "Clear All";
+
+        this.actions.append(
+            this.selectAllBtn,
+            this.clearAllBtn
+        );
+
+        this.dropdown.appendChild(this.actions);
+
+        // Create options
         this.options.forEach(option => {
+
             const item = document.createElement("div");
             item.className = "vselect-option";
             item.textContent = option.textContent;
@@ -43,8 +82,24 @@ class VSelect {
         });
 
         this.container.append(this.input, this.dropdown);
+
         this.select.insertAdjacentElement("afterend", this.container);
         this.select.style.display = "none";
+    }
+
+updateActionButtons() {
+        const enabledOptions = this.options.filter(
+            option => !option.disabled
+        );
+
+        const allSelected = enabledOptions.every(
+            option => this.selectedValues.has(option.value)
+        );
+
+        const noneSelected = this.selectedValues.size === 0;
+
+        this.selectAllBtn.disabled = allSelected;
+        this.clearAllBtn.disabled = noneSelected;
     }
 bindEvents() {
 
@@ -56,6 +111,15 @@ bindEvents() {
         this.input.addEventListener("focus", () => {
             this.dropdown.classList.add("show");
         });
+        this.selectAllBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            this.selectAll();
+        });
+
+        this.clearAllBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            this.clearAll();
+        });
 
         this.dropdown.addEventListener("click", event => {
             const item = event.target.closest(".vselect-option");
@@ -64,6 +128,8 @@ bindEvents() {
 
             this.toggleOption(item.dataset.value);
         });
+
+        
 
       
         this.input.addEventListener("input", () => {
@@ -115,6 +181,7 @@ renderTags() {
     // Remove previously rendered tags
     this.container.querySelectorAll(".vselect-tag")
         .forEach(tag => tag.remove());
+        
 
     this.dropdown.querySelectorAll(".vselect-option")
     .forEach(item => {
@@ -149,8 +216,9 @@ renderTags() {
         tag.append(label, removeButton);
         this.container.insertBefore(tag, this.input);
     });
+    this.updateActionButtons();
 }
-
+    
 
     static init(selector = ".vselect") {
         document.querySelectorAll(selector).forEach(select => {
